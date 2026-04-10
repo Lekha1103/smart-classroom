@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1 class="logo">👩‍🏫 Teacher Dashboard</h1>
+
+<div class="card">
+    <button onclick="loadResults()">View Results</button>
+    <button onclick="loadAnalytics()">View Analytics</button>
+</div>
+
+<div class="card" id="results"></div>
+<div class="card">
+    <canvas id="chart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+let chart;
+function loadResults() {
+    fetch("http://127.0.0.1:8000/get-results/")
+    .then(res => res.json())
+    .then(data => {
+
+        let output = "";
+
+        if (!data.results || data.results.length === 0) {
+            output = "<h3>No results found</h3>";
+        } else {
+            data.results.forEach(r => {
+                output += `<p>${r.name} - Score: ${r.score}/${r.total}</p>`;
+            });
+        }
+
+        document.getElementById("results").innerHTML = output;
+    })
+    .catch(err => {
+        console.log(err);
+        alert("Error loading results");
+    });
+}
+
+function loadAnalytics(){
+fetch("http://127.0.0.1:8000/get-results/")
+.then(res => res.json())
+.then(data => {
+
+    let names = data.results.map(r => r.name);
+    let scores = data.results.map(r => r.score);
+
+    const ctx = document.getElementById("chart").getContext("2d");
+
+    if(chart){
+        chart.destroy();
+    }
+
+    chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: names,
+            datasets: [{
+                label: 'Student Scores',
+                data: scores,
+                backgroundColor: '#4361ee',
+                borderRadius: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        font: { size: 16 }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
+                }
+            }
+        }
+    });
+
+});
+}
+</script>
+
+</body>
+</html>

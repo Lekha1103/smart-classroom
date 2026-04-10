@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="login-container">
+
+    <h1 class="logo">🎓 Smart <span>Classroom System</span></h1>
+
+    <div class="card">
+        <h2>Login to Your Account</h2>
+
+        <label>Select Role:</label>
+        <select id="role">
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+        </select>
+
+        <input id="name" placeholder="👤 Enter Your Name">
+
+        <button onclick="login()">Login</button>
+    </div>
+
+</div>
+
+<script>
+function login(){
+    let name = document.getElementById("name").value;
+    let role = document.getElementById("role").value;
+
+    if(!name){
+        alert("Enter name");
+        return;
+    }
+
+    localStorage.setItem("name", name);
+    localStorage.setItem("role", role);
+
+    if(role==="student"){
+        window.location="student.html";
+    } else {
+        window.location="teacher.html";
+    }
+}
+</script>
+
+</body>
+</html>
